@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens — "Bazaar" identity: an indigo-and-gold marketplace where value is the whole
+ * point. Deep indigo ink + warm gold accent (price/value) + fresh mint (confirmed/paid) + warm
+ * paper background. Distinct from a generic blue SaaS palette, and from the other two systems'
+ * earthier/clinical tones, on purpose.
+ */
+:root {
+  --ink: #1b1b3a;
+  --paper: #faf8f5;
+  --gold: #f5a623;
+  --mint: #00b67a;
+  --mist: #7c7a91;
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trail-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: trail-draw-in 1.6s ease-out forwards;
+  }
+  .trail-node {
+    opacity: 0;
+    animation: trail-node-in 0.4s ease-out forwards;
+  }
+}
+
+@keyframes trail-draw-in {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes trail-node-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* react-phone-number-input styling to match app tokens */
+.phone-field {
+  display: flex;
+  align-items: center;
+  border-radius: 0.75rem;
+  border: 1px solid;
+}
+.phone-field-app {
+  border-color: rgb(203 213 225);
+  background: white;
+}
+.phone-field-brand {
+  border-color: color-mix(in srgb, var(--ink) 12%, transparent);
+  background: white;
+  border-radius: 0.75rem;
+}
+.phone-field-error {
+  border-color: rgb(248 113 113);
+}
+.phone-field-input {
+  border: none;
+  outline: none;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  background: transparent;
+  width: 100%;
+}
+.PhoneInputCountry {
+  padding-left: 0.75rem;
+  margin-right: 0.25rem;
+}
+.PhoneInputCountrySelect {
+  cursor: pointer;
+}
